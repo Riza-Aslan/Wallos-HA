@@ -8,6 +8,18 @@
 
 ---
 
+## 6.1.0 (2026-12-09)
+### Features
+
+* new accounts start with logo backgrounds removed and a logo version for each theme ([3a6fe9e](https://github.com/ellite/Wallos/commit/3a6fe9e262f2abd9aeda0ebc06e74e260de7bb38))
+
+
+### Bug Fixes
+
+* **api:** offer registration on a server without users so the app can set it up ([3a6fe9e](https://github.com/ellite/Wallos/commit/3a6fe9e262f2abd9aeda0ebc06e74e260de7bb38))
+* report a payment method icon that could not be written instead of saving a missing file ([#930](https://github.com/ellite/Wallos/issues/930)) ([3a6fe9e](https://github.com/ellite/Wallos/commit/3a6fe9e262f2abd9aeda0ebc06e74e260de7bb38))
+* send every outbound request through the configured proxy, not only rates and logos ([#1338](https://github.com/ellite/Wallos/issues/1338)) ([3a6fe9e](https://github.com/ellite/Wallos/commit/3a6fe9e262f2abd9aeda0ebc06e74e260de7bb38))
+
 ## 6.0.1 (2026-12-09)
 ### Bug Fixes
 
@@ -979,8 +991,3 @@ All bugfix-session changes landed in [#1267](https://github.com/ellite/Wallos/pu
 ### Bug Fixes
 
 * svg error on calendar page ([#650](https://github.com/ellite/Wallos/issues/650)) ([8ba79c0](https://github.com/ellite/Wallos/commit/8ba79c0725815c6de8458c74961bbdf23a7d3e9d))
-
-## 2.39.0 (2024-12-06)
-### Features
-
-* add icalendar subscription ([f5ddbff](https://github.com/ellite/Wallos/commit/f5ddbff0c1e0be676604390101c56c04c778f56a))
