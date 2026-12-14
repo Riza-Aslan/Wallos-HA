@@ -8,6 +8,11 @@
 
 ---
 
+## 6.1.1 (2026-12-13)
+### Bug Fixes
+
+* **api:** refuse in Demo Mode what the web pages refuse and what would lock out or wipe a public demo ([5f1a7b9](https://github.com/ellite/Wallos/commit/5f1a7b94a807767748fb627e9a49fd96df617b46))
+
 ## 6.1.0 (2026-12-09)
 ### Features
 
@@ -986,8 +991,3 @@ All bugfix-session changes landed in [#1267](https://github.com/ellite/Wallos/pu
 ### Features
 
 * add dutch translation ([#655](https://github.com/ellite/Wallos/issues/655)) ([b5a9880](https://github.com/ellite/Wallos/commit/b5a98806d1f453180ce15724fa198d248177e488))
-
-## 2.39.1 (2024-12-06)
-### Bug Fixes
-
-* svg error on calendar page ([#650](https://github.com/ellite/Wallos/issues/650)) ([8ba79c0](https://github.com/ellite/Wallos/commit/8ba79c0725815c6de8458c74961bbdf23a7d3e9d))
