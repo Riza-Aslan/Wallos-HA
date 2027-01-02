@@ -8,11 +8,68 @@
 
 ---
 
+## 6.4.0 (2027-01-01)
+### Features
+
+* **api:** read and save the dashboard widget order ([b23a7b8](https://github.com/ellite/Wallos/commit/b23a7b82a4f0cb92d48a1981bfde14e124d58233))
+
+
+### Bug Fixes
+
+* **api:** let a Bearer header count only when the request has no key of its own ([a3d7739](https://github.com/ellite/Wallos/commit/a3d773982c722a11df6549cdd8fcb1a2344e7b44))
+* **dashboard:** compact the widget editor's button and toggles and let it fill the page ([423d9e5](https://github.com/ellite/Wallos/commit/423d9e52513de3379b35f15d07ad09e7d0b9cdd3))
+* **dashboard:** translate the widget editor and number its migration after the security fix ([965da52](https://github.com/ellite/Wallos/commit/965da52b801d2374b48e7970afd1ec93e15bf914))
+* nothing is still due before a subscription's start date ([b285855](https://github.com/ellite/Wallos/commit/b2858553934ccf1e3a51b6ced9528e5aaee6f2de))
+
+
+### Also in this release
+
+* **Dashboard:** reorder and hide widgets ([#1389](https://github.com/ellite/Wallos/pull/1389)) by @uniskela
+* **Notifications:** settings that rely on the instance's Telegram, ntfy, Gotify or Pushover configuration can be saved ([#1388](https://github.com/ellite/Wallos/pull/1388), fixes [#1374](https://github.com/ellite/Wallos/issues/1374)) by @Saksham576
+* **API:** the API key can be sent in the `X-API-Key` or `Authorization: Bearer` header ([#1387](https://github.com/ellite/Wallos/pull/1387), closes [#1379](https://github.com/ellite/Wallos/issues/1379)) by @Saksham576
+* **Costs:** payments before a subscription's start date are no longer counted ([#1390](https://github.com/ellite/Wallos/pull/1390)) by @rawsun007
+* **Subscriptions:** new subscriptions use your local date ([#1392](https://github.com/ellite/Wallos/pull/1392)) by @HaseebUllahButt
+* **Calendar:** the export link keeps working after changing the month ([#1395](https://github.com/ellite/Wallos/pull/1395)) by @HaseebUllahButt
+
+### ⚠️ If you use Pushover on an instance with more than one account
+
+Saving Pushover settings used to overwrite the Pushover settings of **every** account. This is fixed, but values already overwritten cannot be restored: each user should check their Pushover settings and enter their keys again.
+
+## 6.3.4 (2027-01-01)
+### Bug Fixes
+
+* **security:** link single sign-on to an existing account only after its password (reported by MAYASEVEN Netwalker) ([f1ea463](https://github.com/ellite/Wallos/commit/f1ea463f53fffe6fc337e3dcf48d61400d194f44))
+* **security:** never run scripts from the cron pages and escape what they print (GHSA-q6f3-m4gp-5q4q, reported by tuananh1704) ([0e2bd5e](https://github.com/ellite/Wallos/commit/0e2bd5ea502ec82e47e6e08a353fa9d5e3a6ad01))
+
+### After updating
+
+* **Using single sign-on?** An account that already exists in Wallos is now linked only after its own password (and two-factor code, if enabled) has been entered, so its owner is asked for it once, on their first SSO sign-in. Accounts created by SSO are not affected.
+* If password sign-in is switched off and someone has forgotten their Wallos password, turn it back on so they can reset it.
+* The update does not undo links made before it. Anyone who sees an unfamiliar username after signing in over SSO should tell their administrator.
+
+## 6.3.3 (2027-01-01)
+### Bug Fixes
+
+* **security:** keep login failures apart for usernames that differ only in case ([e8a04f3](https://github.com/ellite/Wallos/commit/e8a04f329d718fa5d5c7a9245eebb38f42545cf7))
+
+## 6.3.2 (2027-01-01)
+### Bug Fixes
+
+* **security:** give every uploaded picture a unique name so one account cannot overwrite another's (reported by Chester Lin) ([2a89473](https://github.com/ellite/Wallos/commit/2a894734bd080a943f3e830c43f3cee61638c37d))
+
 ## 6.3.1 (2027-01-01)
 ### Bug Fixes
 
 * **security:** stop serving the database directory, including SQLite's journal (GHSA-xm63-h555-wm8r, reported by skybleak333) ([98ab068](https://github.com/ellite/Wallos/commit/98ab06893695f2b08816ce48ce506aef62315ec2))
 * **security:** store only a digest of stay-logged-in tokens and end the ones stored readable ([16064d5](https://github.com/ellite/Wallos/commit/16064d548b6af9a9bfa4266de3afbea059202cb4))
+
+### Update now
+
+Wallos 6.3.0 and older could serve the database journal, which allowed taking over accounts.
+
+* **Running your own NGINX?** Updating does not change your configuration. Add the `location` rules for `/db/` and database files from [`nginx.default.conf`](https://github.com/ellite/Wallos/blob/v6.3.1/nginx.default.conf).
+* Everyone using "Stay logged in" has to sign in again.
+* If people you do not trust could reach your instance, regenerate API keys and change passwords, including the mail and notification credentials stored in Wallos.
 
 ## 6.3.0 (2026-12-31)
 ### Features
@@ -974,35 +1031,3 @@ All bugfix-session changes landed in [#1267](https://github.com/ellite/Wallos/pu
 ### Bug Fixes
 
 * error setting date of last exchange rates update ([#699](https://github.com/ellite/Wallos/issues/699)) ([d2f68c4](https://github.com/ellite/Wallos/commit/d2f68c457e9b1328caf983ddc6e2827430855aa6))
-
-## 2.44.0 (2025-01-12)
-### Features
-
-* allow notifications on due date ([87f148d](https://github.com/ellite/Wallos/commit/87f148d1745bec19f5713b8a367a3615871e6e33))
-
-
-### Bug Fixes
-
-* don't expose disabled notifications to ical feed ([87f148d](https://github.com/ellite/Wallos/commit/87f148d1745bec19f5713b8a367a3615871e6e33))
-* email notification test always sending to admins email ([87f148d](https://github.com/ellite/Wallos/commit/87f148d1745bec19f5713b8a367a3615871e6e33))
-
-## 2.43.1 (2025-01-12)
-### Bug Fixes
-
-* edit / delete subscription menu not accessible ([#689](https://github.com/ellite/Wallos/issues/689)) ([b668d37](https://github.com/ellite/Wallos/commit/b668d37d38f799ee0dda5a69a4824d03dd21e1bc))
-
-## 2.43.0 (2025-01-11)
-### Features
-
-* new api endpoint that returns the version ([ff13fcb](https://github.com/ellite/Wallos/commit/ff13fcb6547ec4a9c972a2c0f0b6f42d69620f8b))
-* option to show progress of subscription cycle ([ff13fcb](https://github.com/ellite/Wallos/commit/ff13fcb6547ec4a9c972a2c0f0b6f42d69620f8b))
-
-
-### Bug Fixes
-
-* currency symbol for monthly budget ([ff13fcb](https://github.com/ellite/Wallos/commit/ff13fcb6547ec4a9c972a2c0f0b6f42d69620f8b))
-
-## 2.42.2 (2024-12-21)
-### Bug Fixes
-
-* version number ([#668](https://github.com/ellite/Wallos/issues/668)) ([683a366](https://github.com/ellite/Wallos/commit/683a3662ff998066f5d8de3be88e4d40d766442a))
